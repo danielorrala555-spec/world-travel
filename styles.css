@@ -1155,3 +1155,18 @@ html[data-tema] {
 @media(max-width: 700px) { .public-site #detalle { width: 96vw; } .public-site .detail-layout { grid-template-columns: 1fr; gap: 20px; } .public-site .detail-booking { position: static; grid-row: 1; } .public-site .detail-related button { grid-template-columns: 85px 1fr; } }
 
 .floating-whatsapp[hidden]{display:none!important}.floating-whatsapp{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:8px;padding:12px 17px;background:#167a45;color:#fff!important;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 5px 20px #0003}.floating-whatsapp svg{width:27px;height:27px}.floating-whatsapp:hover{background:#116238}.floating-whatsapp:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:600px){.floating-whatsapp{right:15px;bottom:15px;padding:13px}.floating-whatsapp span{display:none}}
+
+/* 1.7.8: navegación pública compacta en móviles */
+.public-site .mobile-menu-toggle { display:none; }
+@media (max-width:760px) {
+  .public-site header { padding:10px 5%; gap:0; flex-wrap:wrap; }
+  .public-site header .brand { max-width:calc(100% - 58px); }
+  .public-site .mobile-menu-toggle { display:grid; place-items:center; width:44px; height:44px; padding:9px; background:transparent; color:var(--gold); border:1px solid var(--gold); border-radius:8px; cursor:pointer; }
+  .public-site .mobile-menu-toggle svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+  .public-site header:not(.menu-open) nav, .public-site header:not(.menu-open) .header-social { display:none; }
+  .public-site header.menu-open nav { display:flex; flex-direction:column; align-items:stretch; gap:0; width:100%; margin-top:10px; border-top:1px solid #ffffff26; max-height:55dvh; overflow-y:auto; }
+  .public-site header.menu-open nav a { padding:11px 8px; }
+  .public-site header.menu-open nav a[href="admin.html"] { align-self:flex-start; margin:6px 0; padding:9px 14px; }
+  .public-site header.menu-open .header-social:not(:empty) { width:100%; padding:12px 8px 4px; }
+  .public-site section, .public-site footer, .public-site main { scroll-margin-top:72px; }
+}
