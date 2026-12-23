@@ -1,4 +1,4 @@
-import {supabase} from './supabaseClient.js';
+import {supabase} from './supabaseClient.js?v=1.7.1';
 import {tables,$,esc,url,photo} from './common.js';
 
 let carouselTimer;
@@ -131,6 +131,7 @@ function render() {
   const p = one('portada'), c = one('configuracion'), n = one('sobre_nosotros');
   document.querySelector('.brand').innerHTML = (url(c.logo_url) ? `<img style="width:45px;height:45px;vertical-align:middle" src="${url(c.logo_url)}" alt=""> ` : '') + esc(c.nombre_empresa || 'AndesTravel');
   $('header-social').innerHTML = redes(c).map(k => `<a href="${url(c[k])}" target="_blank" rel="noopener noreferrer" aria-label="${k}">${icono(k)}</a>`).join('');
+  const floating=$('floating-whatsapp');const contact=wa({nombre:'los viajes y paquetes turísticos'});floating.hidden=!contact;if(contact)floating.href=contact;
   renderPortada(p, c);
   renderCarrusel();
 

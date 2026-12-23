@@ -5,12 +5,12 @@
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>AndesTravel | Administración</title>
         <link rel="stylesheet" href="styles.css">
-        <link rel="stylesheet" href="admin.css">
+        <link rel="stylesheet" href="admin.css?v=1.7.7">
     </head>
     <body class="admin-site">
         <header>
             <strong class="brand">AndesTravel · Administración</strong>
-            <a href="index.html">Ver página pública</a>
+            <div class="admin-header-actions"><button id="preview-open" type="button" hidden>Mostrar vista del sitio web ↗</button></div>
         </header>
         <section id="login">
             <h2>Iniciar sesión</h2>
@@ -35,6 +35,12 @@
                 <form id="editor" hidden></form>
             </main>
         </div>
-        <script type="module" src="admin.js"></script>
+        <dialog id="preview-dialog" aria-label="Vista previa de la página pública"><div class="preview-banner">Vista previa · Sesión de administración</div><iframe id="preview-frame" title="Vista previa de AndesTravel" src="about:blank"></iframe><button id="preview-close" type="button">← Volver al panel de administrador</button></dialog>
+        <script type="module">
+import('./admin.js?v=1.7.6').catch(error => {
+  console.error('AndesTravel: error de inicialización', error);
+  document.getElementById('status').textContent = 'No se pudo iniciar AndesTravel: ' + error.message;
+});
+</script>
     </body>
 </html>

@@ -1153,3 +1153,5 @@ html[data-tema] {
 .public-site .detail-back { margin-bottom: 16px; }
 .public-site #detalle :focus-visible, .public-site .tile :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @media(max-width: 700px) { .public-site #detalle { width: 96vw; } .public-site .detail-layout { grid-template-columns: 1fr; gap: 20px; } .public-site .detail-booking { position: static; grid-row: 1; } .public-site .detail-related button { grid-template-columns: 85px 1fr; } }
+
+.floating-whatsapp[hidden]{display:none!important}.floating-whatsapp{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:8px;padding:12px 17px;background:#167a45;color:#fff!important;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 5px 20px #0003}.floating-whatsapp svg{width:27px;height:27px}.floating-whatsapp:hover{background:#116238}.floating-whatsapp:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:600px){.floating-whatsapp{right:15px;bottom:15px;padding:13px}.floating-whatsapp span{display:none}}
